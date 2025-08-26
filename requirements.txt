@@ -1,0 +1,30 @@
+# Core Streamlit and Data Science
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.15.0
+bokeh==2.4.3
+
+# AI and LLM Integration
+openai>=1.3.0
+anthropic>=0.7.0
+google-generativeai>=0.3.0
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.0
+tiktoken>=0.5.0
+
+# Enhanced UI Components
+streamlit-option-menu>=0.3.6
+streamlit-chat>=0.1.1
+streamlit-aggrid>=0.3.4
+streamlit-plotly-events>=0.0.6
+
+# Data Processing and Utilities
+scipy>=1.11.0
+scikit-learn>=1.3.0
+seaborn>=0.12.0
+python-dotenv>=1.0.0
+
+# Optional: Local LLM Support
+# ollama>=0.1.0  # Uncomment if using local models
