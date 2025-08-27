@@ -20,6 +20,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.settings import get_config
 from components.utils import generate_color_palette, format_number
+from components.theme import PALETTE, COLOR_SEQUENCE, get_color, get_color_sequence
 
 def create_line_chart(
     data: pd.DataFrame,
@@ -54,8 +55,7 @@ def create_line_chart(
             )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -72,7 +72,7 @@ def create_line_chart(
         
         if color_column:
             categories = data[color_column].unique()
-            colors = generate_color_palette(len(categories))
+            colors = get_color_sequence(len(categories))
             
             for i, category in enumerate(categories):
                 cat_data = data[data[color_column] == category]
@@ -84,7 +84,7 @@ def create_line_chart(
                     color=colors[i]
                 )
         else:
-            p.line(data[x_column], data[y_column], line_width=2)
+            p.line(data[x_column], data[y_column], line_width=2, color=get_color('light_blue'))
         
         p.legend.location = "top_left"
         p.legend.click_policy = "hide"
@@ -127,8 +127,7 @@ def create_bar_chart(
             )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -151,7 +150,7 @@ def create_bar_chart(
         
         if color_column:
             categories = data[color_column].unique()
-            colors = generate_color_palette(len(categories))
+            colors = get_color_sequence(len(categories))
             
             # Group data for stacked bars
             for i, category in enumerate(categories):
@@ -165,12 +164,11 @@ def create_bar_chart(
                     alpha=0.8
                 )
         else:
-            colors = generate_color_palette(len(data))
             p.vbar(
                 x=data[x_column],
                 top=data[y_column],
                 width=0.8,
-                color=colors[0]
+                color=get_color('light_blue')
             )
         
         p.xgrid.grid_line_color = None
@@ -205,8 +203,7 @@ def create_scatter_plot(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -267,8 +264,7 @@ def create_histogram(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -290,7 +286,7 @@ def create_histogram(
             bottom=0,
             left=edges[:-1],
             right=edges[1:],
-            fill_color=chart_config["color_palette"][0],
+            fill_color=get_color('light_blue'),
             line_color="white",
             alpha=0.7
         )
@@ -319,8 +315,7 @@ def create_box_plot(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -385,8 +380,7 @@ def create_heatmap(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -441,8 +435,7 @@ def create_pie_chart(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -492,8 +485,7 @@ def create_correlation_heatmap(
         )
         
         fig.update_layout(
-            height=chart_config["default_height"],
-            template=chart_config["plotly_theme"]
+            height=chart_config["default_height"]
         )
         
         return fig
@@ -583,7 +575,6 @@ def create_time_series_chart(
         
         fig.update_layout(
             height=chart_config["default_height"],
-            template=chart_config["plotly_theme"],
             hovermode='x unified'
         )
         
